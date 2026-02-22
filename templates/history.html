@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background:#0f172a;color:white">
+
+<h2 style="text-align:center">Risk Trend Dashboard</h2>
+
+<canvas id="trendChart"></canvas>
+
+<script>
+var ctx = document.getElementById('trendChart');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: [{% for row in data %}"{{ row.timestamp }}",{% endfor %}],
+        datasets: [{
+            label: 'Risk Score Over Time',
+            data: [{% for row in data %}{{ row.risk_score }},{% endfor %}],
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

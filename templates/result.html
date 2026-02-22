@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background:#0f172a;color:white;text-align:center">
+
+<h2>Health Risk Score</h2>
+<canvas id="gaugeChart" width="300" height="300"></canvas>
+
+<script>
+var ctx = document.getElementById('gaugeChart');
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Risk', 'Safe'],
+        datasets: [{
+            data: [{{ risk_score }}, 100-{{ risk_score }}],
+        }]
+    },
+    options: {
+        cutout: '70%',
+        plugins: {
+            tooltip: { enabled: false }
+        }
+    }
+});
+</script>
+
+<h3>{{ risk_score }}%</h3>
+
+{% if prediction == 1 %}
+<h4 style="color:red;">High Risk</h4>
+{% else %}
+<h4 style="color:green;">Low Risk</h4>
+{% endif %}
+
+<a href="/download/{{ risk_score }}" class="btn btn-warning mt-3">
+Download Medical Report (PDF)
+</a>
+
+<br><br>
+<a href="/" class="btn btn-primary">New Test</a>
+
+</body>
+</html>

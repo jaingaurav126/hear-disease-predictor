@@ -1,0 +1,14 @@
+body {
+    background: #0f172a;
+    color: white;
+}
+
+.card {
+    background: #1e293b;
+    border-radius: 15px;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border: none;
+}
